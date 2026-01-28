@@ -202,12 +202,45 @@ const Home = () => {
             <label className="bg-slate-900 text-white px-5 py-2 rounded-xl font-bold text-xs cursor-pointer">Upload Ledger<input type="file" accept=".xlsx,.xls" onChange={handleExcelUpload} className="hidden" /></label>
           </div>
           {isReady && (
-            <div className="grid grid-cols-2 gap-3">
-               <select value={selectedSheet} onChange={e => setSelectedSheet(e.target.value)} className="col-span-2 w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">{sheetNames.map(s => <option key={s}>{s}</option>)}</select>
-               <select value={selectedIndex} onChange={e => setSelectedIndex(Number(e.target.value))} className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">{columns.map(c => <option key={c.index} value={c.index}>{c.label}</option>)}</select>
-               <select value={amountColIndex} onChange={e => setAmountColIndex(Number(e.target.value))} className="w-full p-2.5 bg-blue-50 border border-blue-100 rounded-xl text-xs font-bold text-blue-700"><option value={-1}>-- Amount Col --</option>{columns.map(c => <option key={c.index} value={c.index}>{c.label}</option>)}</select>
-            </div>
-          )}
+  <div className="grid grid-cols-2 gap-x-3 gap-y-4">
+    {/* Worksheet Selector */}
+    <div className="col-span-2">
+      <label className="block text-[10px] font-black text-slate-400 uppercase tracking-tighter mb-1 ml-1">Worksheet Name</label>
+      <select 
+        value={selectedSheet} 
+        onChange={e => setSelectedSheet(e.target.value)} 
+        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-blue-500/20"
+      >
+        {sheetNames.map(s => <option key={s}>{s}</option>)}
+      </select>
+    </div>
+
+    {/* Title Column Selector */}
+    <div className="col-span-1">
+      <label className="block text-[10px] font-black text-slate-400 uppercase tracking-tighter mb-1 ml-1">Title Column</label>
+      <select 
+        value={selectedIndex} 
+        onChange={e => setSelectedIndex(Number(e.target.value))} 
+        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-blue-500/20"
+      >
+        {columns.map(c => <option key={c.index} value={c.index}>{c.label}</option>)}
+      </select>
+    </div>
+
+    {/* Amount Column Selector */}
+    <div className="col-span-1">
+      <label className="block text-[10px] font-black text-blue-400 uppercase tracking-tighter mb-1 ml-1">Amount Column</label>
+      <select 
+        value={amountColIndex} 
+        onChange={e => setAmountColIndex(Number(e.target.value))} 
+        className="w-full p-2.5 bg-blue-50 border border-blue-100 rounded-xl text-xs font-bold text-blue-700 outline-none focus:ring-2 focus:ring-blue-500/20"
+      >
+        <option value={-1}>-- Select --</option>
+        {columns.map(c => <option key={c.index} value={c.index}>{c.label}</option>)}
+      </select>
+    </div>
+  </div>
+)}
         </section>
 
         <section className="space-y-3">
