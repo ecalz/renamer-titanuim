@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  /* Maps your logic to Tailwind v4 colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+:root {
+  /* Fixed Primary Colors (The "Missing Blue") */
+  --primary: #1d4ed8; 
+  --primary-foreground: #ffffff;
+  
+  /* Your Original Theme Colors */
+  --radius: 0.65rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.235 0.015 65);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.235 0.015 65);
+  --border: oklch(0.92 0.004 286.32);
+  --input: oklch(100% 0.00011 271.152);
+  --ring: oklch(0.623 0.214 259.815);
+  
+  /* Fallbacks for secondary UI elements */
+  --secondary: oklch(0.98 0.001 286.375);
+  --secondary-foreground: oklch(0.4 0.015 65);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* This ensures the Proceed button is clearly visible once it renders */
+  button {
+    @apply bg-primary text-primary-foreground font-bold py-2 px-4 rounded shadow-md transition-all hover:opacity-90 active:scale-95;
+  }
+}
+/* Add to the bottom of your index.css */
+
+@layer utilities {
+  /* Fix for transparent dropdowns */
+  [data-radix-popper-content-wrapper] {
+    z-index: 100 !important;
+  }
+
+  /* Force solid background for all popover-based components (Select, Tooltips, etc) */
+  .bg-popover, 
+  [role="listbox"],
+  [data-radix-select-content] {
+    background-color: #ffffff !important;
+    border: 1px solid oklch(0.92 0.004 286.32);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    color: oklch(0.235 0.015 65) !important;
+  }
+
+  /* Fix for the "Process" button white-on-white text */
+  .process-button-fix {
+    background-color: #1d4ed8 !important; /* Force the blue */
+    color: #ffffff !important; /* Force white text */
+  }
+}
+/* Fix for "Choose File" / "Choose Images" buttons */
+button.variant-outline, 
+button[variant="outline"] {
+  background-color: #f8fafc !important; /* Light slate background */
+  color: #084410 !important; /* Dark slate text */
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 600 !important;
+}
+
+button.variant-outline:hover {
+  background-color: #f1f5f9 !important;
+}
+
+/* Fix for the Dropdown menus (SelectContent) visibility */
+[data-radix-select-content] {
+  background-color: #ffffff !important; /* Force solid white background */
+  color: #0f172a !important; /* Force dark text */
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+  z-index: 9999 !important;
+}
+
+/* Styling for individual items inside the dropdown */
+[data-radix-select-item] {
+  padding: 8px 12px !important;
+  cursor: pointer !important;
+}
+
+[data-radix-select-item]:focus,
+[data-radix-select-item][data-highlighted] {
+  background-color: #2563eb !important; /* Blue highlight */
+  color: #ffffff !important; /* White text on highlight */
+}
